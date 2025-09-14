@@ -1,18 +1,28 @@
-# This is a sample Python script.
-
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
-
-
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
-
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
-
 # beadandó elekzdése
+
+import datetime
+import statistics
+import os
+
+def szmg_format_datetime():
+    now = datetime.datetime.now()
+    return now.strftime("%m/%d/%Y %H:%M:%S")
+
+def szmg_compute_mean(numbers):
+    if not  numbers:
+        return None
+    return statistics.mean(numbers)
+
+def szmg_save_to_file_szmg(data, filename="szmg_output.txt"):
+    directory = os.path.expanduser("~")
+    path = os.path.join(directory, filename)
+    with open(path, "a" , encoding="utf-8") as f:
+        f.write(data + "\n")
+    return path
+
+class SZMGPerson :
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+    def szmg_greeting(self):
+        return f"Szia, {self.name}, {self.age} éves)"
